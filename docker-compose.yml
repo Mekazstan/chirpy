@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: chirpy-postgres
+    environment:
+      POSTGRES_DB: chirpy
+      POSTGRES_USER: chirpy_user
+      POSTGRES_PASSWORD: chirpy_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - chirpy-network
+
+  # pgadmin:
+  #   image: dpage/pgadmin4
+  #   container_name: chirpy-pgadmin
+  #   environment:
+  #     PGADMIN_DEFAULT_EMAIL: admin@chirpy.com
+  #     PGADMIN_DEFAULT_PASSWORD: admin
+  #   ports:
+  #     - "8081:80"
+  #   networks:
+  #     - chirpy-network
+  #   depends_on:
+  #     - postgres
+
+volumes:
+  postgres_data:
+
+networks:
+  chirpy-network:
+    driver: bridge
